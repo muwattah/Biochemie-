@@ -38,3 +38,10 @@ De bron voor deze studieomgeving is de oorspronkelijke cursus, niet externe klin
 | 20 | Metabole toestanden, interorgaansamenhang, stressrespons (3–24). |
 
 De kaartpijlen zijn samenvattingen van meerdere reacties, niet noodzakelijk één enzymreactie. Alle kaartonderdelen en casussen hebben nu eigen dia-verwijzingen. De interactieve toets en flashcards gebruiken dezelfde herziene lesgegevens, zodat antwoorden niet apart uiteenlopen. Tests controleren de websitefuncties en verwijzingsstructuur; de inhoudelijke vergelijking is een afzonderlijke menselijke/AI-leescontrole, geen bewijs van foutloosheid.
+
+### Extra regressiecontrole (11 december 2026)
+
+- Onafhankelijk uit de PDF's gelezen: 20 bestanden, 875 pagina's; de bestandsnamen en paginabereiken stemmen overeen met de leesbare bronbestanden.
+- Alle 81 antwoordformuleringen en antwoordopties opnieuw gecontroleerd; bij tekstloze figuren is de visuele bron geraadpleegd (onder meer H07 dia 7, H11 dia 22, 27 en 41, H15 dia 5, H17 dia 9–10, H19 dia 8 en 19). Voor het glutathionmechanisme is H14 dia 88 expliciet toegevoegd als kruisverwijzing.
+- Nieuwe bronnotitie: H09 dia 5 vermeldt adrenaline en glucagon bij lipolyse; H20 dia 6 schrijft lipolyse in vetweefsel specifiek toe aan adrenaline, niet glucagon. Beide cursusbeschrijvingen blijven zichtbaar.
+- Regressietest `node tests/retest.cjs`: alle 243 antwoordkeuzes (81 juiste en 162 afleiders), 103 tabelrijen, 81 flashcards, 45 kaartknoppen, 8 casussen, opslaan/herladen, zoeken; toetsproeven 40/40 en 0/10. Deze test draait de applicatielogica met een nagebootste DOM, niet met een echte browser. Hij controleert softwaregedrag, niet op zichzelf de biochemische waarheid.
