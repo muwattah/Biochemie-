@@ -14,3 +14,16 @@ run('exam={list:flat.slice(0,10),options:flat.slice(0,10).map(opts),responses:fl
 run('completed.add(flat[0].key);location.hash="#ch/01";render()');assert(nodes.get('#main').innerHTML.includes('✓ Afgerond'));
 document.querySelector('#query').value='glutathion';run('search()');assert(nodes.get('#results').innerHTML.includes('glutathion')||nodes.get('#results').innerHTML.includes('Bescherming'));
 console.log('PASS',result,'— alle 20 hoofdstukroutes, 6 navigatiemodi, flashcard, toetsresultaat, voortgang, zoeken');
+assert.equal(run('pathways.length'),9);
+assert.equal(run('caseRefs.length'),run('cases.length'));
+assert.equal(run('pathways.every(p=>p.length===4&&p[3].includes("dia")&&p[2].every(n=>COURSE.some(ch=>"ch/"+ch.id===n[1])))'),true);
+run('location.hash="#map";render()');assert.equal((nodes.get('#main').innerHTML.match(/Cursusbron • H/g)||[]).length,10);
+run('location.hash="#cases";render()');assert.equal((nodes.get('#main').innerHTML.match(/Cursusbron • H/g)||[]).length,8);
+run('location.hash="#sources";render()');assert(nodes.get('#main').innerHTML.includes('Inhoudelijke controle'));
+for(const l of run('flat.map(({pages,ch})=>({pages,id:ch.id,max:ch.pages}))')){
+  for(const part of l.pages.split(',').map(p=>p.trim())){
+    const m=part.match(/^(\d+)(?:–(\d+))?$/);assert(m,'Ongeldige dia-verwijzing: '+l.id+' '+part);
+    const lo=Number(m[1]),hi=Number(m[2]||m[1]);assert(lo>=1&&lo<=hi&&hi<=l.max,'Dia buiten document: '+l.id+' '+part);
+  }
+}
+console.log('PASS — geldige lesverwijzingen, 9 schema’s + geïntegreerde tabel, 8 casussen met bronverwijzing');
