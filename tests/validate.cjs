@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
-const root=path.join(__dirname,'../dist');const nodes=new Map();
+const root=process.env.ATLAS_TEST_SOURCE_DIR||path.join(__dirname,'../dist');const nodes=new Map();
 const el=()=>({innerHTML:'',textContent:'',value:'',classList:{remove(){},toggle(){}},addEventListener(){},showModal(){},close(){},focus(){},scrollIntoView(){}});
 const document={querySelector:s=>{if(!nodes.has(s))nodes.set(s,el());return nodes.get(s)},querySelectorAll:()=>[],addEventListener(){}};
 const context=vm.createContext({document,location:{hash:''},window:{addEventListener(){},scrollTo(){},scrollY:0},localStorage:{getItem(){return null},setItem(){}},setTimeout(){},console});
