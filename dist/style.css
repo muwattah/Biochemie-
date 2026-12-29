@@ -89,3 +89,31 @@ footer{color:#716b87;border-color:#e0dcef}dialog{border-radius:22px}dialog::back
 @media(max-width:1100px){.hero{padding:30px;min-height:260px}.toc{border-top:3px solid var(--accent)}.quickgrid{margin-bottom:28px}}
 @media(max-width:730px){.container{padding:21px 16px 42px}.hero{padding:25px 22px;min-height:250px;border-radius:22px}.hero h1{font-size:39px}.hero p:not(.eyebrow){font-size:14px}.hero .next-up{font-size:12px}.statgrid{gap:9px;margin:12px 0 25px}.stat{padding:13px 14px;border-radius:14px}.stat:before{margin-bottom:7px;height:4px}.stat .value{font-size:25px}.quickgrid{gap:8px}.quickcard{min-height:80px;padding:10px 8px;gap:8px}.quickicon{width:32px;height:32px;min-width:32px;font-size:20px}.quicktext strong{font-size:12px}.quicktext small{font-size:9px}.quickarrow{display:none}.chaptercard{min-height:185px;padding:17px}.chaptergrid{gap:12px}.chapterhead{padding:22px 20px}.chapterhead h1{font-size:34px}.lesson{padding:19px}.lesson h2{font-size:23px}.lesson .body{font-size:16px;line-height:1.78}.checkblock{padding:14px}.widecard{padding:18px}.toc{padding:16px}.crumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.searchtrigger{flex-shrink:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Access screen: intentionally a lightweight gate, not server-side authentication. */
+[hidden]{display:none!important}
+body.access-locked{min-height:100vh;background:radial-gradient(ellipse at 86% 13%,#ddd5fa 0,transparent 58%),linear-gradient(140deg,#f7f5ff,#edeaf9)}
+.access-screen{display:grid;min-height:100vh;min-height:100dvh;place-items:center;padding:clamp(20px,5vw,48px)}
+.access-card{width:min(100%,480px);padding:clamp(25px,6vw,42px);border:1px solid #e0daf1;background:white;border-radius:26px;box-shadow:0 20px 70px #3125531c}
+.access-brand{display:flex;align-items:center;gap:14px;margin-bottom:32px}
+.access-brand .brandmark{width:49px;height:49px;flex-shrink:0;display:grid;place-items:center}
+.access-brand strong{display:block;color:#332650;font-size:1.04rem}
+.access-brand small{display:block;color:#77708d;letter-spacing:1px;font-size:.67rem;font-weight:700;margin-top:3px}
+.access-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;background:#f0ebfb;border:1px solid #e3d9fa;color:#6251a2;font-size:.8rem;font-weight:700;border-radius:30px}
+.access-card h1{font-size:clamp(2rem,7vw,2.7rem);line-height:1.1;letter-spacing:-.05em;color:#30264b;margin:18px 0 12px}
+.access-card>p{font-size:1rem;color:#666078;line-height:1.6;margin:0 0 25px}
+#accessForm label{display:block;font-weight:720;color:#38304f;margin:0 0 8px}
+.access-field{display:flex;align-items:center;border:1px solid #cfc7e8;border-radius:12px;overflow:hidden;background:#fcfbff;min-height:52px}
+.access-field:focus-within{outline:2px solid #8e7fd1;outline-offset:2px}
+.access-field input{padding:14px 13px;border:0;background:transparent;outline:0;min-width:0;flex:1;font-size:1rem;color:#30264b}
+.access-field input:focus-visible{outline:0}
+.access-field button{border:0;background:transparent;color:#6251a2;font-weight:700;font-size:.85rem;padding:10px 12px}
+.access-message{min-height:22px;font-size:.875rem;line-height:1.45;color:#655989;margin:10px 0}
+.access-message.access-error,.access-card .access-error{color:#a03939}
+.access-submit{width:100%;border:0;border-radius:12px;padding:14px 20px;min-height:50px;background:#6253b9;color:white;font-weight:750;box-shadow:0 5px 16px #5040a523}
+.access-submit:hover:not(:disabled){background:#5142a6}
+.access-submit:disabled{opacity:.55;cursor:not-allowed}
+.access-card .access-footnote{font-size:.875rem;color:#716b87;margin:20px 0 0;text-align:center}
+.access-lock{border:1px solid #e0d9ef;color:#6251a2;font-weight:700;background:white;border-radius:9px;padding:9px 10px;font-size:.8rem;flex-shrink:0}
+.access-lock:hover{background:#efedfc}
+@media(max-width:730px){.access-screen{padding:18px}.access-card{border-radius:22px}.access-lock{font-size:.72rem;padding:8px}.topbar{gap:7px}.crumb{flex:1}}

@@ -45,3 +45,11 @@ De kaartpijlen zijn samenvattingen van meerdere reacties, niet noodzakelijk éé
 - Alle 81 antwoordformuleringen en antwoordopties opnieuw gecontroleerd; bij tekstloze figuren is de visuele bron geraadpleegd (onder meer H07 dia 7, H11 dia 22, 27 en 41, H15 dia 5, H17 dia 9–10, H19 dia 8 en 19). Voor het glutathionmechanisme is H14 dia 88 expliciet toegevoegd als kruisverwijzing.
 - Nieuwe bronnotitie: H09 dia 5 vermeldt adrenaline en glucagon bij lipolyse; H20 dia 6 schrijft lipolyse in vetweefsel specifiek toe aan adrenaline, niet glucagon. Beide cursusbeschrijvingen blijven zichtbaar.
 - Regressietest `node tests/retest.cjs`: alle 243 antwoordkeuzes (81 juiste en 162 afleiders), 103 tabelrijen, 81 flashcards, 45 kaartknoppen, 8 casussen, opslaan/herladen, zoeken; toetsproeven 40/40 en 0/10. Deze test draait de applicatielogica met een nagebootste DOM, niet met een echte browser. Hij controleert softwaregedrag, niet op zichzelf de biochemische waarheid.
+
+## Toegangsscherm
+
+De website opent met een toegangsscherm. De cursus-scripts worden pas geladen wanneer de ingevoerde toegangscode overeenkomt met de PBKDF2-SHA-256-verificatie. De code zelf staat niet leesbaar in de bronbestanden. Na vijf verkeerde pogingen wacht de browser 30 seconden. In een geopende browsersessie hoeft de student niet bij elke les opnieuw in te loggen; de knop **Vergrendel** verwijdert de sessietoegang en herlaadt de site. De studievoortgang blijft lokaal bewaard.
+
+**Beperking:** GitHub Pages is een openbare statische host. Dit is een lichte client-side toegangsdrempel, geen server-side authenticatie. Wie de openbare repository of ontwikkelaarstools gebruikt, kan de cursusbestanden nog steeds rechtstreeks vinden. Er mogen geen vertrouwelijke gegevens achter dit scherm worden geplaatst.
+
+Test: `node tests/gate.cjs`. De optionele omgevingsvariabele `ATLAS_TEST_CODE` kan lokaal worden gebruikt om ook de juiste code en volledige formulierinteractie te testen; de code wordt niet in de test of repository opgeslagen.
