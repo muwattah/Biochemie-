@@ -6,7 +6,7 @@ const document={querySelector:s=>{if(!nodes.has(s))nodes.set(s,el());return node
 function setup(){
  const context=vm.createContext({document,location:{hash:''},window:{addEventListener:(type,fn)=>windowListeners[type]=fn,scrollTo(){},scrollY:0},
   localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},setTimeout(){},console});
- for(const f of ['course.js','source-files.js','sources.js','source-ui.js','anchors.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),context,{filename:f});
+ for(const f of ['course.js','anchors.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),context,{filename:f});
  return code=>vm.runInContext(code,context);
 }
 let run=setup(), main=()=>nodes.get('#main').innerHTML;

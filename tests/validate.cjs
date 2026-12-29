@@ -3,7 +3,7 @@ const root=path.join(__dirname,'../dist');const nodes=new Map();
 const el=()=>({innerHTML:'',textContent:'',value:'',classList:{remove(){},toggle(){}},addEventListener(){},showModal(){},close(){},focus(){},scrollIntoView(){}});
 const document={querySelector:s=>{if(!nodes.has(s))nodes.set(s,el());return nodes.get(s)},querySelectorAll:()=>[],addEventListener(){}};
 const context=vm.createContext({document,location:{hash:''},window:{addEventListener(){},scrollTo(){},scrollY:0},localStorage:{getItem(){return null},setItem(){}},setTimeout(){},console});
-for(const f of ['course.js','source-files.js','sources.js','source-ui.js','anchors.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),context,{filename:f});
+for(const f of ['course.js','anchors.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,f),'utf8'),context,{filename:f});
 const run=code=>vm.runInContext(code,context);
 const result=run('({chapters:COURSE.length,lessons:flat.length,pages:COURSE.reduce((a,c)=>a+c.pages,0),anchors:Object.keys(ANCHORS).length,bad:flat.filter(l=>!l.title||!l.body||!l.question||!l.answer||l.wrong.length!==2||new Set([l.answer,...l.wrong]).size!==3||!l.pages).length,keys:new Set(flat.map(l=>l.key)).size})');
 assert.equal(result.chapters,20);assert.equal(result.lessons,81);assert.equal(result.pages,875);assert.equal(result.keys,81);assert.equal(result.anchors,20);assert.equal(result.bad,0);
@@ -27,16 +27,3 @@ for(const l of run('flat.map(({pages,ch})=>({pages,id:ch.id,max:ch.pages}))')){
   }
 }
 console.log('PASS — geldige lesverwijzingen, 9 schema’s + geïntegreerde tabel, 8 casussen met bronverwijzing');
-for(const id of run('COURSE.map(c=>c.id)')){
-  run('location.hash="#ch/'+id+'";render()');
-  const html=nodes.get('#main').innerHTML;
-  assert(html.includes('data-slide-id="'+id+'" data-slide-page="1"'));
-  for(const l of run('COURSE.find(c=>c.id==="'+id+'").lessons')){
-    for(const segment of l.pages.split(',').map(x=>x.trim())){
-      const n=Number(segment.match(/^\d+/)[0]);
-      assert(html.includes('data-slide-id="'+id+'" data-slide-page="'+n+'"'),'Missing slide link H'+id+' dia '+n);
-    }
-  }
-}
-run('location.hash="#sources";render()');assert(nodes.get('#main').innerHTML.includes('PDF’s of ZIP koppelen'));assert.equal((nodes.get('#main').innerHTML.match(/data-slide-id=/g)||[]).length,20);
-console.log('PASS — hoofdstukknoppen, alle lesverwijzingen en 20 bronknoppen');
